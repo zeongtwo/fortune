@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>앱 열기</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+<script>
+    // URL ?inviteCode=...&src=kakao 같은 쿼리 읽기
+    const p = new URLSearchParams(location.search);
+    const code = p.get('inviteCode') || '';
+    const src  = p.get('src') || 'kakao';
+
+    // 앱으로 열기 시도 (커스텀 스킴)
+    const deeplink = `abcd1234://fortune/result?inviteCode=${encodeURIComponent(code)}&src=${encodeURIComponent(src)}`;
+    location.href = deeplink;
+
+    // 앱 미설치 시 1.5초 후 스토어로
+    setTimeout(() => {
+      location.href = "https://play.google.com/store/apps/details?id=com.example.abcd1234";
+    }, 1500);
+</script>
+<p>앱을 여는 중입니다...</p>
+</body>
+</html>
